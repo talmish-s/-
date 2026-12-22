@@ -1,0 +1,6 @@
+{
+  "name": "לינגו-קיד",
+  "description": "אפליקציית משחק אינטראקטיבית ללימוד אנגלית לילדים עם ממשק בעברית, הגייה קולית, שיעורים מדורגים ואוסף מדבקות.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
