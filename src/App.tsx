@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import {
+  AudioLines,
   Award,
   BookOpen,
   Compass,
@@ -17,6 +18,7 @@ import { LearningPath } from './components/LearningPath';
 import { LessonPlayer } from './components/LessonPlayer';
 import { SafeImage } from './components/SafeImage';
 import { StickersView } from './components/StickersView';
+import { VoiceSettingsModal } from './components/VoiceSettingsModal';
 import { audioEngine } from './utils/audio';
 
 type NavTab = 'learn' | 'flashcards' | 'stickers';
@@ -31,6 +33,7 @@ interface PlayerProgress {
   lastPlayedDate: string | null;
   hearts: number;
   muted: boolean;
+  voiceURI: string | null;
 }
 
 const STORAGE_KEY = 'lingokid_progress_v1';
@@ -49,6 +52,7 @@ const DEFAULT_PROGRESS: PlayerProgress = {
   lastPlayedDate: null,
   hearts: MAX_HEARTS,
   muted: false,
+  voiceURI: null,
 };
 
 function loadProgress(): PlayerProgress {
@@ -75,6 +79,7 @@ function loadProgress(): PlayerProgress {
       lastPlayedDate: parsed.lastPlayedDate ?? null,
       hearts: typeof parsed.hearts === 'number' ? parsed.hearts : MAX_HEARTS,
       muted: Boolean(parsed.muted),
+      voiceURI: typeof parsed.voiceURI === 'string' ? parsed.voiceURI : null,
     };
   } catch {
     return DEFAULT_PROGRESS;
@@ -86,10 +91,12 @@ export default function App() {
   const [activeTab, setActiveTab] = useState<NavTab>('learn');
   const [activeLesson, setActiveLesson] = useState<Lesson | null>(null);
   const [resetConfirmOpen, setResetConfirmOpen] = useState(false);
+  const [voiceModalOpen, setVoiceModalOpen] = useState(false);
 
-  // Sync mute preference and persist to localStorage
+  // Sync mute & voice preferences and persist to localStorage
   useEffect(() => {
     audioEngine.setMuted(progress.muted);
+    audioEngine.setPreferredVoiceURI(progress.voiceURI);
     try {
       window.localStorage.setItem(STORAGE_KEY, JSON.stringify(progress));
     } catch {
@@ -118,6 +125,10 @@ export default function App() {
     if (unitDone('unit-5')) earned.push('style-star');
     if (unitDone('unit-6')) earned.push('school-champ');
     if (unitDone('unit-7')) earned.push('nature-explorer');
+    if (unitDone('unit-9')) earned.push('shape-master');
+    if (unitDone('unit-10')) earned.push('safari-guide');
+    if (unitDone('unit-11')) earned.push('world-traveler');
+    if (unitDone('unit-12')) earned.push('super-speaker');
     if (progress.xp >= 100) earned.push('xp-100');
     if (UNITS.every((u) => unitDone(u.id))) earned.push('lingo-champion');
     return earned;
@@ -195,7 +206,11 @@ export default function App() {
   };
 
   const handleResetProgress = () => {
-    setProgress({ ...DEFAULT_PROGRESS, muted: progress.muted });
+    setProgress({
+      ...DEFAULT_PROGRESS,
+      muted: progress.muted,
+      voiceURI: progress.voiceURI,
+    });
     setResetConfirmOpen(false);
     audioEngine.playClick();
   };
@@ -235,7 +250,7 @@ export default function App() {
           לינגו-קיד
         </span>
 
-        <div className="flex items-center gap-4 text-sm font-extrabold tabular-nums">
+        <div className="flex items-center gap-3 text-sm font-extrabold tabular-nums">
           <span className="flex items-center gap-1 text-amber-600" aria-label={`${progress.xp} נקודות ניסיון`}>
             <Star className="w-4 h-4 fill-amber-400 text-amber-500" />
             {progress.xp}
@@ -250,9 +265,21 @@ export default function App() {
           </span>
           <button
             type="button"
+            onClick={() => {
+              audioEngine.playClick();
+              setVoiceModalOpen(true);
+            }}
+            aria-label="בחירת קול הדיבור"
+            title="בחירת קול הדיבור"
+            className="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center shrink-0"
+          >
+            <AudioLines className="w-4 h-4" />
+          </button>
+          <button
+            type="button"
             onClick={() => setProgress((p) => ({ ...p, muted: !p.muted }))}
             aria-label={progress.muted ? 'הפעלת צלילים' : 'השתקת צלילים'}
-            className="w-9 h-9 rounded-xl bg-slate-100 flex items-center justify-center text-slate-700"
+            className="w-10 h-10 rounded-xl bg-slate-100 flex items-center justify-center text-slate-700 shrink-0"
           >
             {progress.muted ? <VolumeX className="w-4 h-4" /> : <Volume2 className="w-4 h-4" />}
           </button>
@@ -335,6 +362,18 @@ export default function App() {
                 <span>צלילים והגייה פעילים</span>
               </>
             )}
+          </button>
+
+          <button
+            type="button"
+            onClick={() => {
+              audioEngine.playClick();
+              setVoiceModalOpen(true);
+            }}
+            className="w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold text-slate-700 hover:bg-slate-100 transition-colors whitespace-nowrap"
+          >
+            <AudioLines className="w-5 h-5 text-sky-600 shrink-0" />
+            <span>בחירת קול דיבור</span>
           </button>
 
           {!resetConfirmOpen ? (
@@ -549,6 +588,20 @@ export default function App() {
           <span>מדבקות</span>
         </button>
       </nav>
+
+      {voiceModalOpen && (
+        <VoiceSettingsModal
+          selectedVoiceURI={progress.voiceURI}
+          onSelectVoice={(uri) =>
+            setProgress((prev) => ({
+              ...prev,
+              voiceURI: uri,
+              muted: false,
+            }))
+          }
+          onClose={() => setVoiceModalOpen(false)}
+        />
+      )}
     </div>
   );
 }

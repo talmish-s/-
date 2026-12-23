@@ -17,6 +17,10 @@ const CATEGORY_TABS: { id: CategoryFilter; labelHe: string }[] = [
   { id: 'school_toys', labelHe: 'בית ספר ומשחקים' },
   { id: 'nature', labelHe: 'טבע ומזג אוויר' },
   { id: 'actions', labelHe: 'פעולות' },
+  { id: 'shapes', labelHe: 'צורות' },
+  { id: 'wild_animals', labelHe: 'חיות בר וים' },
+  { id: 'travel', labelHe: 'תחבורה וטיולים' },
+  { id: 'hobbies', labelHe: 'תחביבים ורגשות' },
   { id: 'phrases', labelHe: 'ברכות' },
 ];
 

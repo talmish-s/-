@@ -844,6 +844,441 @@ export const WordArtwork: React.FC<WordArtworkProps> = ({ artworkKey, className 
         </svg>
       );
 
+    case 'sister':
+    case 'brother':
+      return (
+        <svg viewBox="0 0 96 96" className={className} aria-hidden="true">
+          <circle cx="48" cy="48" r="35" fill={artworkKey === 'sister' ? '#FDF2F8' : '#EFF6FF'} />
+          <path
+            d="M27 80 C27 65 36 60 48 60 C60 60 69 65 69 80"
+            fill={artworkKey === 'sister' ? '#F472B6' : '#38BDF8'}
+            stroke={artworkKey === 'sister' ? '#9D174D' : '#0369A1'}
+            strokeWidth="3"
+          />
+          {artworkKey === 'sister' && (
+            <>
+              <circle cx="27" cy="40" r="8" fill="#92400E" />
+              <circle cx="69" cy="40" r="8" fill="#92400E" />
+            </>
+          )}
+          <circle cx="48" cy="42" r="15" fill="#FDE68A" stroke="#92400E" strokeWidth="2.8" />
+          <path
+            d="M33 38 Q48 22 63 38 Q54 31 48 33 Q42 31 33 38 Z"
+            fill="#92400E"
+          />
+          <circle cx="43" cy="42" r="2.4" fill="#0F172A" />
+          <circle cx="53" cy="42" r="2.4" fill="#0F172A" />
+          <path d="M43 49 Q48 53 53 49" fill="none" stroke="#92400E" strokeWidth="2.4" strokeLinecap="round" />
+        </svg>
+      );
+
+    case 'bed':
+      return (
+        <svg viewBox="0 0 96 96" className={className} aria-hidden="true">
+          <circle cx="48" cy="48" r="35" fill="#EEF2FF" />
+          <rect x="18" y="34" width="8" height="40" rx="3" fill="#92400E" stroke="#451A03" strokeWidth="2.6" />
+          <rect x="70" y="48" width="8" height="26" rx="3" fill="#92400E" stroke="#451A03" strokeWidth="2.6" />
+          <rect x="26" y="43" width="16" height="10" rx="4" fill="#FFFFFF" stroke="#64748B" strokeWidth="2.4" />
+          <rect x="24" y="51" width="48" height="15" rx="4" fill="#818CF8" stroke="#3730A3" strokeWidth="2.8" />
+          <rect x="24" y="62" width="48" height="6" fill="#B45309" stroke="#451A03" strokeWidth="2.4" />
+        </svg>
+      );
+
+    case 'num6':
+    case 'num7':
+    case 'num8':
+    case 'num9':
+    case 'num10': {
+      const numMap: Record<string, { n: string; bg: string; border: string; fg: string }> = {
+        num6: { n: '6', bg: '#ECFEFF', border: '#06B6D4', fg: '#0E7490' },
+        num7: { n: '7', bg: '#FFF7ED', border: '#F97316', fg: '#C2410C' },
+        num8: { n: '8', bg: '#FDF2F8', border: '#EC4899', fg: '#BE185D' },
+        num9: { n: '9', bg: '#ECFDF5', border: '#10B981', fg: '#047857' },
+        num10: { n: '10', bg: '#FEF9C3', border: '#EAB308', fg: '#A16207' },
+      };
+      const item = numMap[artworkKey];
+      return (
+        <svg viewBox="0 0 96 96" className={className} aria-hidden="true">
+          <rect x="14" y="14" width="68" height="68" rx="18" fill={item.bg} stroke={item.border} strokeWidth="3.5" />
+          <text
+            x="48"
+            y="62"
+            textAnchor="middle"
+            fontFamily="Nunito, sans-serif"
+            fontWeight="900"
+            fontSize={artworkKey === 'num10' ? '34' : '42'}
+            fill={item.fg}
+          >
+            {item.n}
+          </text>
+        </svg>
+      );
+    }
+
+    case 'circle':
+      return (
+        <svg viewBox="0 0 96 96" className={className} aria-hidden="true">
+          <circle cx="48" cy="48" r="30" fill="#38BDF8" stroke="#0369A1" strokeWidth="4" />
+          <circle cx="38" cy="43" r="3" fill="#0F172A" />
+          <circle cx="58" cy="43" r="3" fill="#0F172A" />
+          <path d="M40 55 Q48 62 56 55" fill="none" stroke="#0F172A" strokeWidth="3" strokeLinecap="round" />
+        </svg>
+      );
+
+    case 'square':
+      return (
+        <svg viewBox="0 0 96 96" className={className} aria-hidden="true">
+          <rect x="20" y="20" width="56" height="56" rx="8" fill="#FB7185" stroke="#BE123C" strokeWidth="4" />
+          <circle cx="38" cy="43" r="3" fill="#0F172A" />
+          <circle cx="58" cy="43" r="3" fill="#0F172A" />
+          <path d="M40 55 Q48 62 56 55" fill="none" stroke="#0F172A" strokeWidth="3" strokeLinecap="round" />
+        </svg>
+      );
+
+    case 'triangle':
+      return (
+        <svg viewBox="0 0 96 96" className={className} aria-hidden="true">
+          <polygon points="48,16 80,76 16,76" fill="#4ADE80" stroke="#15803D" strokeWidth="4" strokeLinejoin="round" />
+          <circle cx="41" cy="54" r="3" fill="#0F172A" />
+          <circle cx="55" cy="54" r="3" fill="#0F172A" />
+          <path d="M42 63 Q48 68 54 63" fill="none" stroke="#0F172A" strokeWidth="2.8" strokeLinecap="round" />
+        </svg>
+      );
+
+    case 'heart':
+      return (
+        <svg viewBox="0 0 96 96" className={className} aria-hidden="true">
+          <circle cx="48" cy="48" r="35" fill="#FFF1F2" />
+          <path
+            d="M48 75 C28 61 18 49 18 37 C18 27 26 20 35 20 C41 20 46 24 48 29 C50 24 55 20 61 20 C70 20 78 27 78 37 C78 49 68 61 48 75 Z"
+            fill="#F43F5E"
+            stroke="#9F1239"
+            strokeWidth="3.5"
+            strokeLinejoin="round"
+          />
+          <path d="M29 34 Q31 28 37 28" fill="none" stroke="#FECDD3" strokeWidth="3.5" strokeLinecap="round" />
+        </svg>
+      );
+
+    case 'lion':
+      return (
+        <svg viewBox="0 0 96 96" className={className} aria-hidden="true">
+          <circle cx="48" cy="48" r="36" fill="#FEFCE8" />
+          {/* Mane */}
+          <circle cx="48" cy="48" r="29" fill="#D97706" stroke="#78350F" strokeWidth="3" />
+          <circle cx="29" cy="29" r="7" fill="#FBBF24" stroke="#78350F" strokeWidth="2.6" />
+          <circle cx="67" cy="29" r="7" fill="#FBBF24" stroke="#78350F" strokeWidth="2.6" />
+          {/* Face */}
+          <circle cx="48" cy="49" r="20" fill="#FCD34D" stroke="#92400E" strokeWidth="2.8" />
+          <circle cx="41" cy="45" r="3.2" fill="#0F172A" />
+          <circle cx="55" cy="45" r="3.2" fill="#0F172A" />
+          <polygon points="48,54 44,49 52,49" fill="#92400E" />
+          <path d="M48 54 Q44 59 40 57 M48 54 Q52 59 56 57" fill="none" stroke="#92400E" strokeWidth="2.4" strokeLinecap="round" />
+        </svg>
+      );
+
+    case 'elephant':
+      return (
+        <svg viewBox="0 0 96 96" className={className} aria-hidden="true">
+          <circle cx="48" cy="48" r="35" fill="#EFF6FF" />
+          {/* Big ears */}
+          <ellipse cx="22" cy="48" rx="13" ry="19" fill="#94A3B8" stroke="#334155" strokeWidth="3" />
+          <ellipse cx="74" cy="48" rx="13" ry="19" fill="#94A3B8" stroke="#334155" strokeWidth="3" />
+          <ellipse cx="23" cy="49" rx="7" ry="12" fill="#FBCFE8" />
+          <ellipse cx="73" cy="49" rx="7" ry="12" fill="#FBCFE8" />
+          {/* Head */}
+          <circle cx="48" cy="46" r="22" fill="#CBD5E1" stroke="#334155" strokeWidth="3" />
+          {/* Trunk */}
+          <path d="M43 52 V68 C43 76 55 76 58 68" fill="none" stroke="#94A3B8" strokeWidth="10" strokeLinecap="round" />
+          <path d="M43 52 V68 C43 76 55 76 58 68" fill="none" stroke="#334155" strokeWidth="2.8" strokeLinecap="round" />
+          <circle cx="39" cy="42" r="3.2" fill="#0F172A" />
+          <circle cx="57" cy="42" r="3.2" fill="#0F172A" />
+        </svg>
+      );
+
+    case 'monkey':
+      return (
+        <svg viewBox="0 0 96 96" className={className} aria-hidden="true">
+          <circle cx="48" cy="48" r="35" fill="#FEF3C7" />
+          <circle cx="22" cy="46" r="10" fill="#92400E" stroke="#451A03" strokeWidth="2.8" />
+          <circle cx="74" cy="46" r="10" fill="#92400E" stroke="#451A03" strokeWidth="2.8" />
+          <circle cx="22" cy="46" r="5" fill="#FDE68A" />
+          <circle cx="74" cy="46" r="5" fill="#FDE68A" />
+          <circle cx="48" cy="48" r="24" fill="#92400E" stroke="#451A03" strokeWidth="3" />
+          <ellipse cx="48" cy="54" rx="18" ry="14" fill="#FDE68A" />
+          <circle cx="40" cy="43" r="6" fill="#FDE68A" />
+          <circle cx="56" cy="43" r="6" fill="#FDE68A" />
+          <circle cx="40" cy="43" r="3" fill="#0F172A" />
+          <circle cx="56" cy="43" r="3" fill="#0F172A" />
+          <path d="M39 56 Q48 63 57 56" fill="none" stroke="#78350F" strokeWidth="2.8" strokeLinecap="round" />
+        </svg>
+      );
+
+    case 'giraffe':
+      return (
+        <svg viewBox="0 0 96 96" className={className} aria-hidden="true">
+          <circle cx="48" cy="48" r="35" fill="#FEFCE8" />
+          {/* Neck */}
+          <rect x="40" y="50" width="16" height="30" rx="6" fill="#FACC15" stroke="#A16207" strokeWidth="3" />
+          {/* Ossicones */}
+          <line x1="39" y1="24" x2="36" y2="15" stroke="#A16207" strokeWidth="3.5" strokeLinecap="round" />
+          <line x1="57" y1="24" x2="60" y2="15" stroke="#A16207" strokeWidth="3.5" strokeLinecap="round" />
+          <circle cx="36" cy="14" r="3.5" fill="#92400E" />
+          <circle cx="60" cy="14" r="3.5" fill="#92400E" />
+          {/* Ears */}
+          <ellipse cx="27" cy="30" rx="8" ry="4.5" fill="#FACC15" stroke="#A16207" strokeWidth="2.5" />
+          <ellipse cx="69" cy="30" rx="8" ry="4.5" fill="#FACC15" stroke="#A16207" strokeWidth="2.5" />
+          {/* Head */}
+          <ellipse cx="48" cy="39" rx="18" ry="16" fill="#FACC15" stroke="#A16207" strokeWidth="3" />
+          <ellipse cx="48" cy="46" rx="12" ry="8" fill="#FEF3C7" />
+          <circle cx="41" cy="36" r="2.8" fill="#0F172A" />
+          <circle cx="55" cy="36" r="2.8" fill="#0F172A" />
+          {/* Spots */}
+          <circle cx="46" cy="64" r="3.5" fill="#B45309" />
+          <circle cx="51" cy="73" r="3" fill="#B45309" />
+        </svg>
+      );
+
+    case 'dolphin':
+      return (
+        <svg viewBox="0 0 96 96" className={className} aria-hidden="true">
+          <circle cx="48" cy="48" r="35" fill="#E0F2FE" />
+          <path
+            d="M22 62 C24 34 48 22 68 38 C74 43 79 44 82 47 C78 51 70 52 64 51 C56 58 42 60 32 66 L22 72 L25 62 Z"
+            fill="#38BDF8"
+            stroke="#0369A1"
+            strokeWidth="3"
+            strokeLinejoin="round"
+          />
+          <path d="M46 28 L53 18 L55 31" fill="#0284C7" stroke="#0369A1" strokeWidth="2.5" strokeLinejoin="round" />
+          <circle cx="64" cy="42" r="3" fill="#0F172A" />
+          <path d="M18 74 Q33 68 48 74 Q63 80 78 74" fill="none" stroke="#0EA5E9" strokeWidth="3.5" strokeLinecap="round" />
+        </svg>
+      );
+
+    case 'whale':
+      return (
+        <svg viewBox="0 0 96 96" className={className} aria-hidden="true">
+          <circle cx="48" cy="48" r="35" fill="#DBEAFE" />
+          {/* Water spout */}
+          <path d="M48 30 V16 M48 18 Q40 12 36 18 M48 18 Q56 12 60 18" fill="none" stroke="#38BDF8" strokeWidth="3.5" strokeLinecap="round" />
+          {/* Body */}
+          <path
+            d="M20 56 C20 38 35 30 54 30 C70 30 78 40 78 54 C78 65 68 70 52 70 H30 C23 70 20 64 20 56 Z"
+            fill="#2563EB"
+            stroke="#1E3A8A"
+            strokeWidth="3"
+          />
+          {/* Belly */}
+          <path d="M22 60 H62 C59 68 48 70 34 70 C26 70 22 66 22 60 Z" fill="#BFDBFE" />
+          <circle cx="34" cy="50" r="3.2" fill="#0F172A" />
+          <path d="M26 57 Q33 61 40 57" fill="none" stroke="#1E3A8A" strokeWidth="2.4" strokeLinecap="round" />
+        </svg>
+      );
+
+    case 'turtle':
+      return (
+        <svg viewBox="0 0 96 96" className={className} aria-hidden="true">
+          <circle cx="48" cy="48" r="35" fill="#ECFDF5" />
+          {/* Legs */}
+          <ellipse cx="32" cy="66" rx="7" ry="5" fill="#4ADE80" stroke="#166534" strokeWidth="2.6" />
+          <ellipse cx="58" cy="66" rx="7" ry="5" fill="#4ADE80" stroke="#166534" strokeWidth="2.6" />
+          {/* Head */}
+          <circle cx="74" cy="50" r="10" fill="#4ADE80" stroke="#166534" strokeWidth="3" />
+          <circle cx="77" cy="48" r="2.4" fill="#0F172A" />
+          {/* Shell */}
+          <path d="M20 60 C20 36 33 28 46 28 C59 28 69 36 69 60 Z" fill="#16A34A" stroke="#14532D" strokeWidth="3" />
+          <polygon points="45,36 55,44 51,55 39,55 35,44" fill="#86EFAC" stroke="#14532D" strokeWidth="2.2" />
+        </svg>
+      );
+
+    case 'bear':
+      return (
+        <svg viewBox="0 0 96 96" className={className} aria-hidden="true">
+          <circle cx="48" cy="48" r="35" fill="#FEF3C7" />
+          <circle cx="28" cy="28" r="10" fill="#92400E" stroke="#451A03" strokeWidth="3" />
+          <circle cx="68" cy="28" r="10" fill="#92400E" stroke="#451A03" strokeWidth="3" />
+          <circle cx="28" cy="28" r="5" fill="#D97706" />
+          <circle cx="68" cy="28" r="5" fill="#D97706" />
+          <circle cx="48" cy="50" r="26" fill="#92400E" stroke="#451A03" strokeWidth="3" />
+          <ellipse cx="48" cy="57" rx="13" ry="10" fill="#FDE68A" />
+          <circle cx="38" cy="44" r="3.4" fill="#0F172A" />
+          <circle cx="58" cy="44" r="3.4" fill="#0F172A" />
+          <ellipse cx="48" cy="53" rx="5" ry="3.5" fill="#451A03" />
+          <path d="M48 56 V60 M43 60 Q48 64 53 60" fill="none" stroke="#451A03" strokeWidth="2.4" strokeLinecap="round" />
+        </svg>
+      );
+
+    case 'bus':
+      return (
+        <svg viewBox="0 0 96 96" className={className} aria-hidden="true">
+          <circle cx="48" cy="48" r="35" fill="#FEFCE8" />
+          <rect x="16" y="30" width="64" height="36" rx="8" fill="#FACC15" stroke="#A16207" strokeWidth="3" />
+          <rect x="22" y="36" width="13" height="13" rx="2" fill="#BAE6FD" stroke="#A16207" strokeWidth="2.2" />
+          <rect x="39" y="36" width="13" height="13" rx="2" fill="#BAE6FD" stroke="#A16207" strokeWidth="2.2" />
+          <rect x="56" y="36" width="18" height="13" rx="2" fill="#BAE6FD" stroke="#A16207" strokeWidth="2.2" />
+          <circle cx="30" cy="67" r="7.5" fill="#1E293B" />
+          <circle cx="66" cy="67" r="7.5" fill="#1E293B" />
+          <circle cx="30" cy="67" r="3" fill="#E2E8F0" />
+          <circle cx="66" cy="67" r="3" fill="#E2E8F0" />
+        </svg>
+      );
+
+    case 'train':
+      return (
+        <svg viewBox="0 0 96 96" className={className} aria-hidden="true">
+          <circle cx="48" cy="48" r="35" fill="#FEF2F2" />
+          {/* Steam puffs */}
+          <circle cx="66" cy="20" r="5" fill="#E2E8F0" />
+          <circle cx="74" cy="14" r="4" fill="#E2E8F0" />
+          {/* Chimney */}
+          <rect x="61" y="25" width="9" height="16" rx="2" fill="#1E293B" />
+          {/* Cab */}
+          <rect x="20" y="28" width="24" height="36" rx="4" fill="#EF4444" stroke="#991B1B" strokeWidth="3" />
+          <rect x="25" y="34" width="14" height="12" rx="2" fill="#BAE6FD" stroke="#991B1B" strokeWidth="2" />
+          {/* Boiler */}
+          <rect x="44" y="40" width="32" height="24" rx="5" fill="#F97316" stroke="#9A3412" strokeWidth="3" />
+          {/* Wheels */}
+          <circle cx="31" cy="67" r="8" fill="#1E293B" />
+          <circle cx="52" cy="68" r="6.5" fill="#1E293B" />
+          <circle cx="68" cy="68" r="6.5" fill="#1E293B" />
+        </svg>
+      );
+
+    case 'plane':
+      return (
+        <svg viewBox="0 0 96 96" className={className} aria-hidden="true">
+          <circle cx="48" cy="48" r="35" fill="#E0F2FE" />
+          <g transform="rotate(-18 48 48)">
+            <path d="M38 46 L52 20 L60 22 L52 46 Z" fill="#0284C7" stroke="#0C4A6E" strokeWidth="2.6" strokeLinejoin="round" />
+            <path d="M38 52 L52 76 L60 74 L52 52 Z" fill="#0284C7" stroke="#0C4A6E" strokeWidth="2.6" strokeLinejoin="round" />
+            <path d="M18 44 L26 35 L30 44 Z" fill="#0284C7" stroke="#0C4A6E" strokeWidth="2.4" />
+            <path d="M18 48 C18 42 26 40 68 40 C78 40 82 44 82 48 C82 52 78 56 68 56 C26 56 18 54 18 48 Z" fill="#FFFFFF" stroke="#0C4A6E" strokeWidth="3" />
+            <circle cx="42" cy="48" r="2.6" fill="#38BDF8" />
+            <circle cx="52" cy="48" r="2.6" fill="#38BDF8" />
+            <circle cx="62" cy="48" r="2.6" fill="#38BDF8" />
+          </g>
+        </svg>
+      );
+
+    case 'boat':
+      return (
+        <svg viewBox="0 0 96 96" className={className} aria-hidden="true">
+          <circle cx="48" cy="48" r="35" fill="#E0F2FE" />
+          <line x1="48" y1="20" x2="48" y2="58" stroke="#78350F" strokeWidth="3.5" strokeLinecap="round" />
+          <polygon points="48,22 72,54 48,54" fill="#FFFFFF" stroke="#0284C7" strokeWidth="2.8" strokeLinejoin="round" />
+          <polygon points="45,28 28,54 45,54" fill="#F472B6" stroke="#9D174D" strokeWidth="2.5" strokeLinejoin="round" />
+          <path d="M20 58 H76 L68 72 H28 Z" fill="#D97706" stroke="#78350F" strokeWidth="3" strokeLinejoin="round" />
+          <path d="M16 74 Q32 68 48 74 Q64 80 80 74" fill="none" stroke="#0284C7" strokeWidth="4" strokeLinecap="round" />
+        </svg>
+      );
+
+    case 'rocket':
+      return (
+        <svg viewBox="0 0 96 96" className={className} aria-hidden="true">
+          <circle cx="48" cy="48" r="35" fill="#1E293B" />
+          <path d="M42 66 L48 82 L54 66 Z" fill="#FACC15" />
+          <path d="M35 56 L24 68 L37 64 Z" fill="#EF4444" stroke="#991B1B" strokeWidth="2.4" strokeLinejoin="round" />
+          <path d="M61 56 L72 68 L59 64 Z" fill="#EF4444" stroke="#991B1B" strokeWidth="2.4" strokeLinejoin="round" />
+          <path d="M48 16 C60 28 62 46 60 66 H36 C34 46 36 28 48 16 Z" fill="#FFFFFF" stroke="#475569" strokeWidth="3" />
+          <path d="M40 28 H56 C53 22 50 18 48 16 C46 18 43 22 40 28 Z" fill="#EF4444" />
+          <circle cx="48" cy="44" r="8" fill="#38BDF8" stroke="#0369A1" strokeWidth="2.8" />
+        </svg>
+      );
+
+    case 'beach':
+      return (
+        <svg viewBox="0 0 96 96" className={className} aria-hidden="true">
+          <circle cx="48" cy="48" r="35" fill="#E0F2FE" />
+          <circle cx="70" cy="28" r="9" fill="#FACC15" />
+          <path d="M14 58 Q32 52 48 58 Q64 64 82 58 V76 H14 Z" fill="#38BDF8" />
+          <path d="M14 66 Q48 56 82 68 V82 H14 Z" fill="#FDE68A" />
+          {/* Umbrella */}
+          <line x1="42" y1="34" x2="36" y2="68" stroke="#92400E" strokeWidth="3.5" strokeLinecap="round" />
+          <path d="M22 42 C24 27 58 27 62 42 Z" fill="#EF4444" stroke="#991B1B" strokeWidth="2.8" />
+        </svg>
+      );
+
+    case 'zoo':
+      return (
+        <svg viewBox="0 0 96 96" className={className} aria-hidden="true">
+          <circle cx="48" cy="48" r="35" fill="#ECFDF5" />
+          {/* Arch gate */}
+          <path d="M22 76 V42 C22 26 74 26 74 42 V76" fill="none" stroke="#92400E" strokeWidth="6" strokeLinecap="round" />
+          <rect x="30" y="25" width="36" height="15" rx="6" fill="#FACC15" stroke="#A16207" strokeWidth="2.6" />
+          <text x="48" y="36" textAnchor="middle" fontFamily="Nunito, sans-serif" fontWeight="900" fontSize="11" fill="#78350F">ZOO</text>
+          {/* Cute paw print inside */}
+          <circle cx="48" cy="62" r="9" fill="#22C55E" />
+          <circle cx="37" cy="51" r="4" fill="#22C55E" />
+          <circle cx="48" cy="48" r="4" fill="#22C55E" />
+          <circle cx="59" cy="51" r="4" fill="#22C55E" />
+        </svg>
+      );
+
+    case 'draw':
+      return (
+        <svg viewBox="0 0 96 96" className={className} aria-hidden="true">
+          <circle cx="48" cy="48" r="35" fill="#FDF2F8" />
+          {/* Artist Palette */}
+          <path
+            d="M48 20 C67 20 79 33 79 49 C79 62 70 72 58 72 C53 72 50 68 50 64 C50 60 53 57 48 56 C41 55 38 66 31 66 C22 66 17 57 17 48 C17 31 31 20 48 20 Z"
+            fill="#FDE68A"
+            stroke="#92400E"
+            strokeWidth="3"
+          />
+          <circle cx="34" cy="36" r="5.5" fill="#EF4444" />
+          <circle cx="50" cy="31" r="5.5" fill="#3B82F6" />
+          <circle cx="64" cy="38" r="5.5" fill="#22C55E" />
+          <circle cx="66" cy="53" r="5.5" fill="#A855F7" />
+        </svg>
+      );
+
+    case 'music':
+      return (
+        <svg viewBox="0 0 96 96" className={className} aria-hidden="true">
+          <circle cx="48" cy="48" r="35" fill="#FAF5FF" />
+          <path d="M36 62 V26 L70 20 V56" fill="none" stroke="#9333EA" strokeWidth="5.5" strokeLinecap="round" strokeLinejoin="round" />
+          <line x1="36" y1="36" x2="70" y2="30" stroke="#9333EA" strokeWidth="4.5" />
+          <ellipse cx="29" cy="63" rx="9" ry="7" fill="#EC4899" stroke="#9D174D" strokeWidth="2.8" />
+          <ellipse cx="63" cy="57" rx="9" ry="7" fill="#38BDF8" stroke="#0369A1" strokeWidth="2.8" />
+        </svg>
+      );
+
+    case 'dance':
+      return (
+        <svg viewBox="0 0 96 96" className={className} aria-hidden="true">
+          <circle cx="48" cy="48" r="35" fill="#FDF2F8" />
+          <circle cx="48" cy="24" r="8" fill="#EC4899" stroke="#9D174D" strokeWidth="2.8" />
+          <path d="M48 33 L45 53 M47 38 L28 30 M47 38 L68 46 M45 53 L32 70 M45 53 L62 67" fill="none" stroke="#DB2777" strokeWidth="5.5" strokeLinecap="round" strokeLinejoin="round" />
+          <path d="M22 24 Q28 18 33 24 M67 36 Q73 30 78 36" fill="none" stroke="#FACC15" strokeWidth="3.5" strokeLinecap="round" />
+        </svg>
+      );
+
+    case 'sad':
+      return (
+        <svg viewBox="0 0 96 96" className={className} aria-hidden="true">
+          <circle cx="48" cy="48" r="34" fill="#BAE6FD" stroke="#0369A1" strokeWidth="3.5" />
+          <circle cx="36" cy="43" r="4" fill="#1E293B" />
+          <circle cx="60" cy="43" r="4" fill="#1E293B" />
+          <path d="M36 64 Q48 53 60 64" fill="none" stroke="#1E293B" strokeWidth="3.6" strokeLinecap="round" />
+          <path d="M64 52 C67 56 67 60 64 60 C61 60 61 56 64 52 Z" fill="#0284C7" />
+        </svg>
+      );
+
+    case 'thank_you':
+      return (
+        <svg viewBox="0 0 96 96" className={className} aria-hidden="true">
+          <circle cx="48" cy="48" r="35" fill="#FFF1F2" />
+          <path
+            d="M48 70 C32 58 24 49 24 39 C24 31 30 26 37 26 C42 26 46 29 48 33 C50 29 54 26 59 26 C66 26 72 31 72 39 C72 49 64 58 48 70 Z"
+            fill="#F472B6"
+            stroke="#9D174D"
+            strokeWidth="3"
+          />
+          <polygon points="48,37 51,44 58,45 53,50 54,57 48,53 42,57 43,50 38,45 45,44" fill="#FACC15" stroke="#A16207" strokeWidth="2" />
+        </svg>
+      );
+
     case 'happy':
     default:
       return (
